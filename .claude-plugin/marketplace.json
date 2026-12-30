@@ -1,0 +1,12 @@
+{
+  "name": "p5patricio",
+  "description": "Claude Code plugins by p5Patricio",
+  "owner": { "name": "p5Patricio" },
+  "plugins": [
+    {
+      "name": "watch-any-video",
+      "source": "./",
+      "description": "Lets Claude understand YouTube, Instagram, TikTok, Facebook and local videos."
+    }
+  ]
+}
