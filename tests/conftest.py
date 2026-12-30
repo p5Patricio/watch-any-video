@@ -87,7 +87,9 @@ def fake_ytdlp(tmp_path, monkeypatch, make_video):
         def subtitle(self, ext, text):
             (state / f"sub.{ext}").write_text(text, encoding="utf-8")
 
-        def fail(self, stderr):
+        def fail(self, stderr, once=False):
+            if once:
+                (state / "fail_once").touch()
             (state / "fail.txt").write_text(stderr, encoding="utf-8")
 
         @property

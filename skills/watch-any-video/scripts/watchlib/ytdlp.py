@@ -63,7 +63,7 @@ def base_command() -> list[str]:
     if binary:
         return [binary]
     raise WatchError("missing_ytdlp", "yt-dlp is not installed.",
-                     'Install it with: python -m pip install -U "yt-dlp[default]". '
+                     'Install it with: python -m pip install -U "yt-dlp[default,curl-cffi]". '
                      "Run watch.py --doctor for every option.")
 
 
@@ -130,7 +130,7 @@ class Client:
             self.missing_solver = True
         return proc
 
-    def fetch_info(self) -> dict:
+    def _extract(self) -> dict:
         proc = self._run("--playlist-items", "1", "-J", reuse_info=False)
         try:
             info = json.loads(proc.stdout)
@@ -138,6 +138,17 @@ class Client:
             info = None
         if proc.returncode or not info:
             raise classify(proc.stderr, version_age_days())
+        return info
+
+    def fetch_info(self) -> dict:
+        try:
+            info = self._extract()
+        except WatchError as exc:
+            if exc.code != "instagram_unreadable":
+                raise
+            # The unreadable layout varies from one request to the next, so ask once more.
+            tools.log("Instagram sent a page yt-dlp cannot read; asking once more")
+            info = self._extract()
         if info.get("_type") in ("playlist", "multi_video"):
             info = next((e for e in info.get("entries") or [] if e), None)
             if not info:

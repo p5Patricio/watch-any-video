@@ -1,6 +1,6 @@
 {
   "name": "watch-any-video",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets Claude understand YouTube, Instagram, TikTok, Facebook and local videos from frames, transcript and description, with a predictable token cost.",
   "author": { "name": "p5Patricio", "url": "https://github.com/p5Patricio" },
   "homepage": "https://github.com/p5Patricio/watch-any-video",

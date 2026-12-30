@@ -184,6 +184,30 @@ def test_download_error_is_classified(run_cli, fake_ytdlp):
     assert rc == 1 and out["error"]["code"] == "private_video" and out["error"]["fix"]
 
 
+EMPTY = "ERROR: [Instagram] x: Instagram sent an empty media response. Use --cookies-from-browser"
+
+
+def test_unreadable_instagram_page_is_retried_once(run_cli, fake_ytdlp):
+    fake_ytdlp.fail(EMPTY, once=True)
+    code, out = run_cli("https://www.instagram.com/reel/x/", "--mode", "info")
+    assert code == 0 and out["ok"]
+    assert len([c for c in fake_ytdlp.calls if "-J" in c]) == 2
+
+
+def test_unreadable_instagram_page_does_not_lead_with_cookies(run_cli, fake_ytdlp):
+    fake_ytdlp.fail(EMPTY)
+    _, out = run_cli("https://www.instagram.com/reel/x/", "--mode", "info")
+    assert out["error"]["code"] == "instagram_unreadable"
+    assert "curl-cffi" in out["error"]["fix"]
+    assert len([c for c in fake_ytdlp.calls if "-J" in c]) == 2
+
+
+def test_other_errors_are_not_retried(run_cli, fake_ytdlp):
+    fake_ytdlp.fail("ERROR: [Instagram] x: login required")
+    run_cli("https://www.instagram.com/reel/x/", "--mode", "info")
+    assert len([c for c in fake_ytdlp.calls if "-J" in c]) == 1
+
+
 def test_live_and_empty_playlists_are_rejected(run_cli, fake_ytdlp):
     fake_ytdlp.info(is_live=True)
     assert run_cli(URL)[1]["error"]["code"] == "live_stream"
@@ -199,6 +223,16 @@ def test_doctor_lists_installs_for_every_system(run_cli, monkeypatch):
     assert ffmpeg["status"] == "missing"
     assert set(ffmpeg["install"]) == {"windows", "macos", "linux"}
     assert all("-m venv" in cmd for cmd in out["create_environment_first"].values())
+
+
+def test_doctor_reports_missing_browser_impersonation(run_cli, monkeypatch):
+    import importlib.util
+
+    present = {"yt_dlp", "yt_dlp_ejs"}
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: name in present or None)
+    _, out = run_cli("--doctor")
+    check = next(c for c in out["checks"] if c["name"] == "browser-impersonation")
+    assert check["status"] == "missing" and "curl-cffi" in check["install"]["linux"]
 
 
 def test_real_process_prints_one_json_object(make_video):

@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 UPDATE_FIX = (
-    'Update yt-dlp: python -m pip install -U "yt-dlp[default]" (run it with the Python that has '
+    'Update yt-dlp: python -m pip install -U "yt-dlp[default,curl-cffi]" (run it with the Python that has '
     "yt-dlp), or use the package manager you installed it with. Platforms change often."
 )
 COOKIE_FIX = (
@@ -35,6 +35,13 @@ RULES = [
      "yt-dlp could not read the cookies.",
      "Close the browser and retry, use Firefox (Chrome and Edge encrypt cookies on Windows), "
      "or export a cookies.txt file and pass --cookies FILE."),
+    # Not a refusal: Instagram sometimes serves a page layout that yt-dlp cannot parse, even
+    # though the video is in it. With curl-cffi, yt-dlp asks Instagram's API instead.
+    ("instagram_unreadable", r"empty media response",
+     "yt-dlp could not find the video in Instagram's response.",
+     "This is usually a yt-dlp reading problem, not a sign-in problem. Retry, and make sure "
+     '"yt-dlp[default,curl-cffi]" is installed (run watch.py --doctor). Only if the link does not '
+     "open in a private browser window does it need a signed-in session."),
     ("bot_check", r"confirm you.{0,3}re not a bot",
      "The platform is blocking this network as a suspected bot.",
      "Wait a while, turn off any VPN and update yt-dlp. " + COOKIE_FIX),
@@ -43,7 +50,7 @@ RULES = [
      "Only accounts with access can see it. If the user has access: " + COOKIE_FIX),
     ("login_required",
      r"log ?in required|login required|sign in to confirm your age|requires? (a )?login|"
-     r"log in to|registered users|--cookies|only available for.*members|empty media response",
+     r"log in to|registered users|--cookies|only available for.*members",
      "The platform only shows this video to signed-in users, or it was removed.", COOKIE_FIX),
     ("rate_limited", r"HTTP Error 429|too many requests|rate.?limit",
      "The platform is limiting requests from this network.", "Wait a few minutes and retry."),

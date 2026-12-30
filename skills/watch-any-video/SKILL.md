@@ -71,5 +71,7 @@ between them, and say so when it matters or when text was too small to read.
 ## Signed-in videos
 
 Never use cookies on your own initiative. If the error is `login_required`,
-`private_video` or `bot_check`, explain it and ask. Only after the user agrees, add
-`--cookies-from-browser BROWSER` or `--cookies FILE`.
+`private_video` or `bot_check`, ask first: say that the video needs a session, which
+browser would be read, and that its cookies are used only to reach the platform. After
+the user agrees, add `--cookies-from-browser BROWSER` or `--cookies FILE`. Other
+errors, such as `instagram_unreadable`, are not a reason to offer cookies.

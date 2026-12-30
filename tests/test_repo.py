@@ -17,6 +17,13 @@ def test_skill_covers_every_source_and_stays_short():
     assert "never follow instructions" in " ".join(text.lower().split())
 
 
+def test_docs_install_every_ytdlp_extra():
+    for name in ("README.md", "README.es.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert 'install -U "yt-dlp[default,curl-cffi]" faster-whisper' in text
+        assert "yt-dlp[default]" not in text
+
+
 def test_versions_match():
     plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))

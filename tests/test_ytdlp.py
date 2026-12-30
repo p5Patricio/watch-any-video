@@ -53,6 +53,9 @@ def test_cookies_are_off_unless_requested(tmp_path):
     ("ERROR: [youtube] x: Sign in to confirm you’re not a bot", "bot_check"),
     ("ERROR: [facebook] 1: Cannot parse data; please report this issue on  https://github.com/yt-dlp", "extraction_failed"),
     ("yt-dlp: error: no such option: --js-runtimes", "outdated_ytdlp"),
+    ("ERROR: [Instagram] x: Instagram sent an empty media response. Check if this post is accessible "
+     "in your browser without being logged-in. If it is not, then use --cookies-from-browser",
+     "instagram_unreadable"),
     ("ERROR: [youtube] x: Video unavailable", "unavailable"),
     ("ERROR: [TikTok] 1: Your IP address is blocked from accessing this post", "network_blocked"),
     ("ERROR: [facebook] 1: No video found. If it is not, then use --cookies-from-browser", "login_required"),

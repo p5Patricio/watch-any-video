@@ -9,6 +9,8 @@ with open(state / "calls.jsonl", "a", encoding="utf-8") as log:
     log.write(json.dumps(args) + "\n")
 if (state / "fail.txt").exists():
     sys.stderr.write((state / "fail.txt").read_text(encoding="utf-8"))
+    if (state / "fail_once").exists():
+        (state / "fail.txt").unlink()
     sys.exit(1)
 if "-J" in args:
     print((state / "info.json").read_text(encoding="utf-8"))

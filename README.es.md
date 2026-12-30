@@ -50,14 +50,14 @@ más en tu equipo.
 
 ```powershell
 python -m venv "$HOME\.watch-any-video\venv"
-& "$HOME\.watch-any-video\venv\Scripts\python.exe" -m pip install -U "yt-dlp[default]" faster-whisper
+& "$HOME\.watch-any-video\venv\Scripts\python.exe" -m pip install -U "yt-dlp[default,curl-cffi]" faster-whisper
 ```
 
 **macOS y Linux**
 
 ```bash
 python3 -m venv ~/.watch-any-video/venv
-~/.watch-any-video/venv/bin/python -m pip install -U "yt-dlp[default]" faster-whisper
+~/.watch-any-video/venv/bin/python -m pip install -U "yt-dlp[default,curl-cffi]" faster-whisper
 ```
 
 `faster-whisper` es opcional: sin él, los videos que no tengan subtítulos quedan sin
@@ -197,14 +197,24 @@ navegador.
 | Código de error | Qué hacer |
 | --- | --- |
 | `missing_ytdlp`, `missing_ffmpeg`, `missing_faster_whisper` | Sigue los pasos de instalación. Si acabas de instalar ffmpeg, abre una terminal nueva. |
-| `missing_js_runtime`, `missing_youtube_solver` | Instala Deno o Node.js 22+ y reinstala `"yt-dlp[default]"`, con las comillas. |
+| `missing_js_runtime`, `missing_youtube_solver` | Instala Deno o Node.js 22+ y reinstala `"yt-dlp[default,curl-cffi]"`, con las comillas. |
 | `outdated_ytdlp`, `extraction_failed` | Repite el comando `pip install -U` del paso 2. |
 | `login_required`, `private_video` | Consulta [Videos que requieren iniciar sesión](#videos-que-requieren-iniciar-sesión). |
+| `instagram_unreadable` | Normalmente no es un problema de sesión: yt-dlp no sabe leer algunas versiones de la página de Instagram. Reintenta y repite el comando `pip install -U` del paso 2, que agrega `curl-cffi` para evitar esa página. |
 | `bot_check`, `rate_limited`, `network_blocked` | Espera, apaga la VPN o prueba con otra red. |
 | `transcription_failed` | Revisa tu conexión la primera vez; luego prueba `--cpu` o `--whisper-model tiny`. |
 
 Si Windows no encuentra `python`, desactiva las entradas de Python en *Configuración >
 Aplicaciones > Alias de ejecución de aplicaciones* y vuelve a abrir la terminal.
+
+## Actualización
+
+```bash
+claude plugin marketplace update p5patricio
+claude plugin update watch-any-video@p5patricio
+```
+
+Repite también el comando `pip install -U` del paso 2 y después inicia una sesión nueva.
 
 ## Desinstalación
 

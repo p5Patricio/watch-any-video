@@ -49,14 +49,14 @@ on your computer changes.
 
 ```powershell
 python -m venv "$HOME\.watch-any-video\venv"
-& "$HOME\.watch-any-video\venv\Scripts\python.exe" -m pip install -U "yt-dlp[default]" faster-whisper
+& "$HOME\.watch-any-video\venv\Scripts\python.exe" -m pip install -U "yt-dlp[default,curl-cffi]" faster-whisper
 ```
 
 **macOS and Linux**
 
 ```bash
 python3 -m venv ~/.watch-any-video/venv
-~/.watch-any-video/venv/bin/python -m pip install -U "yt-dlp[default]" faster-whisper
+~/.watch-any-video/venv/bin/python -m pip install -U "yt-dlp[default,curl-cffi]" faster-whisper
 ```
 
 `faster-whisper` is optional: without it, videos that have no subtitles get no
@@ -191,14 +191,24 @@ prints or copies cookies, and deletes nothing from your browser.
 | Error code | What to do |
 | --- | --- |
 | `missing_ytdlp`, `missing_ffmpeg`, `missing_faster_whisper` | Follow the install steps above. If you just installed ffmpeg, open a new terminal. |
-| `missing_js_runtime`, `missing_youtube_solver` | Install Deno or Node.js 22+, and reinstall `"yt-dlp[default]"` with the quotes. |
+| `missing_js_runtime`, `missing_youtube_solver` | Install Deno or Node.js 22+, and reinstall `"yt-dlp[default,curl-cffi]"` with the quotes. |
 | `outdated_ytdlp`, `extraction_failed` | Repeat the `pip install -U` command from step 2. |
 | `login_required`, `private_video` | See [Videos that require signing in](#videos-that-require-signing-in). |
+| `instagram_unreadable` | Usually not a sign-in problem: yt-dlp cannot read some versions of Instagram's page. Retry, and repeat the `pip install -U` command from step 2, which adds `curl-cffi` to avoid that page. |
 | `bot_check`, `rate_limited`, `network_blocked` | Wait, turn off the VPN or try another network. |
 | `transcription_failed` | Check your connection the first time, then try `--cpu` or `--whisper-model tiny`. |
 
 If `python` is not found on Windows, turn off the Python entries in
 *Settings > Apps > App execution aliases* and reopen the terminal.
+
+## Update
+
+```bash
+claude plugin marketplace update p5patricio
+claude plugin update watch-any-video@p5patricio
+```
+
+Repeat the `pip install -U` command from step 2 as well, then start a new session.
 
 ## Uninstall
 

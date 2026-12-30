@@ -24,8 +24,9 @@ CREATE_VENV = {
 INSTALL = {
     "python": {"windows": "winget install Python.Python.3.12", "macos": "brew install python",
                "linux": "sudo apt install python3 python3-venv"},
-    "yt-dlp": _pip('"yt-dlp[default]"'),
-    "youtube-solver": _pip('"yt-dlp[default]"'),
+    "yt-dlp": _pip('"yt-dlp[default,curl-cffi]"'),
+    "browser-impersonation": _pip('"yt-dlp[default,curl-cffi]"'),
+    "youtube-solver": _pip('"yt-dlp[default,curl-cffi]"'),
     "ffmpeg": {"windows": "winget install Gyan.FFmpeg", "macos": "brew install ffmpeg",
                "linux": "sudo apt install ffmpeg"},
     "javascript-runtime": {"windows": "winget install DenoLand.Deno", "macos": "brew install deno",
@@ -34,6 +35,7 @@ INSTALL = {
 }
 NEEDED_FOR = {
     "python": "everything", "yt-dlp": "links (not local files)",
+    "browser-impersonation": "reliable Instagram access",
     "youtube-solver": "reliable YouTube downloads", "ffmpeg": "frames and local transcription",
     "javascript-runtime": "reliable YouTube downloads",
     "faster-whisper": "speech when there are no subtitles",
@@ -66,6 +68,8 @@ def check(managed_venv: bool) -> dict:
             f"{age} days old; platforms may have changed" if stale else None)
         if importlib.util.find_spec("yt_dlp"):
             add("youtube-solver", "ok" if importlib.util.find_spec("yt_dlp_ejs") else "missing")
+            add("browser-impersonation",
+                "ok" if importlib.util.find_spec("curl_cffi") else "missing")
     except WatchError:
         add("yt-dlp", "missing")
 
